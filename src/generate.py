@@ -19,7 +19,7 @@ def find_context(query: str):
     client = chromadb.PersistentClient(path=CHROMA_DB_PATH)
     collection = client.get_collection(name=COLLECTION_NAME)
 
-    # 1. Векторный поиск (берем 2 куска для полного контекста)
+    # 1. Векторный поиск 
     query_embedding = model.encode([f"query: {query}"]).tolist()
     results = collection.query(query_embeddings=query_embedding, n_results=2)
     
@@ -70,7 +70,7 @@ def ask_llm(query: str):
     
     print(f"\n🔎 Вопрос: '{query}'")
 
-    # РАСШИРЕННЫЙ УМНЫЙ ФИЛЬТР (Стоп-слова)
+    # РАСШИРЕННЫЙ УМНЫЙ ФИЛЬТР
     bad_topics = [
         "погода", "политика", "футбол", "спорт", "новости", "курс", "доллар", "евро", 
         "программирование", "код", "питон", "математика", "уравнение", "месяц", "год", "календарь",
@@ -89,7 +89,7 @@ def ask_llm(query: str):
     context, source_text, source_work = find_context(query) 
     print(f"  [2/4] Контекст найден! (Размер: {len(context)} символов).")
     
-    # Промпт с обработкой составных вопросов
+    
     prompt = f"""Ты — литературный помощник. Твоя задача — ответить на вопрос, опираясь на текст.
 
 Вот текст:
