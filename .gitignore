@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+.env
+chroma_db/
+.idea/
+.DS_Store
+ollama_data/
+chroma_db/
+wheels/
+torch-*.whl
