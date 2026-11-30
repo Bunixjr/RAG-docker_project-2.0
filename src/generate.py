@@ -19,20 +19,20 @@ def find_context(query: str):
     client = chromadb.PersistentClient(path=CHROMA_DB_PATH)
     collection = client.get_collection(name=COLLECTION_NAME)
 
-    # 1. Векторный поиск 
+    # 1. Векторный поиск, query - вопрос, passage - база данных
     query_embedding = model.encode([f"query: {query}"]).tolist()
     results = collection.query(query_embeddings=query_embedding, n_results=2)
     
     context_texts = []
-    best_source_text = "" 
-    best_work = ""
+    best_source_text = "" # цитата
+    best_work = "" # название произведения
 
     for i in range(len(results['documents'][0])):
         text = results['documents'][0][i]
         meta = results['metadatas'][0][i]
         short_text = text[:1500] 
         context_texts.append(f"Произведение: {meta['work']}\nТекст:\n{short_text}")
-        if not best_source_text:
+        if not best_source_text: # есть ли цитата?
             best_source_text = text
             best_work = meta['work']
 
@@ -75,13 +75,13 @@ def ask_llm(query: str):
         "погода", "политика", "футбол", "спорт", "новости", "курс", "доллар", "евро", 
         "программирование", "код", "питон", "математика", "уравнение", "месяц", "год", "календарь",
         "борщ", "яйцо", "сварить", "приготовить", "выборы", "президент", "2027", "время", 
-        "час", "день", "сутки", "калькулятор", "+", "=", "сколько будет"
+        "час", "день", "сутки", "калькулятор", "+", "=", "сколько будет", "английский", "китайский", "клингонский", "стартрек", "таллин", "звёздные врата"  
     ]
     
     if any(topic in query.lower() for topic in bad_topics):
         print("\n💬 ОТВЕТ НЕЙРОСЕТИ:")
         print("-" * 50)
-        print("Извините, я — литературный помощник. Я не умею решать математические задачи, искать информацию не по теме или готовить еду. Спросите меня о произведениях А. П. Чехова!")
+        print("Извините, я — литературный помощник. Я не умею решать математические задачи, беседовать о космосе, искать смысл жизни, искать информацию не по теме или готовить еду. Спросите меня о произведениях А. П. Чехова!")
         print("-" * 50)
         return 
 
@@ -112,7 +112,7 @@ def ask_llm(query: str):
         response = ollama.chat(
             model=LLM_MODEL, 
             messages=[{'role': 'user', 'content': prompt}],
-            options={'keep_alive': '5m'}
+            options={'keep_alive': '5m'} # время в оперативе llm
         )
         print("  [4/4] Ответ получен!\n")
         
