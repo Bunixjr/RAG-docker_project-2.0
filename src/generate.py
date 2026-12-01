@@ -49,8 +49,8 @@ def find_context(query: str):
                 if any(name in chunk['text'] for name in target_names):
                     exact_text = f"!!! ВАЖНЫЙ ФРАГМЕНТ !!!\nПроизведение: {chunk['work']}\nТекст:\n{chunk['text'][:1500]}"
                     context_texts.insert(0, exact_text)
-                    
-                    sentences = re.split(r'(?<=[.!?])\s+', chunk['text'])
+                    # Это регулярное выражение разбивает текст на предложения, чтобы вытащить точную цитату с именем персонажа
+                    sentences = re.split(r'(?<=[.!?])\s+', chunk['text']) 
                     for s in sentences:
                         if any(name in s for name in target_names):
                             clean_sentence = " ".join(s.split())
