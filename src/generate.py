@@ -38,7 +38,7 @@ def find_context(query: str):
             best_work = meta['work']
 
     # 2. Точный поиск по JSON (Гибрид)
-    names = re.findall(r'\b[А-ЯЁ][а-яё]+\b', query)
+    names = re.findall(r'\b[А-ЯЁ][а-яё]+\b', query) # /b границы слова
     stop_words = ["кто", "как", "какое", "в", "сколько", "такая", "такие", "какие", "где", "когда", "почему"]
     target_names = [n for n in names if n.lower() not in stop_words]
     
@@ -61,7 +61,7 @@ def find_context(query: str):
                     exact_text = f"!!! ВАЖНЫЙ ФРАГМЕНТ !!!\nПроизведение: {chunk['work']}\nТекст:\n{chunk['text'][:1500]}"
                     context_texts.insert(0, exact_text)
                     
-                    sentences = re.split(r'(?<=[.!?])\s+', chunk['text'])
+                    sentences = re.split(r'(?<=[.!?])\s+', chunk['text']) # режем там, где точка/!/? и пробел
                     for s in sentences:
                         if any(name in s for name in target_names):
                             clean_sentence = " ".join(s.split())
